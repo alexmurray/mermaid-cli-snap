@@ -55,7 +55,7 @@ suites:
 
     prepare-each: |
       if [ $CHANNEL == local ]; then
-        snap install --classic --dangerous $SPREAD_PATH/${SNAP}_*.snap
+        snap install --classic --dangerous $(ls -t $SPREAD_PATH/${SNAP}_*.snap | head -n 1)
       else
         snap install --classic --channel $CHANNEL ${SNAP}
       fi
